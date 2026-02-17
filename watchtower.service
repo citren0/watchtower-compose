@@ -1,0 +1,16 @@
+[Unit]
+Description=Watchtower Compose
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=user
+Group=user
+Environment=HOME=/home/user
+ExecStart=/bin/bash -c "docker compose -f $HOME/watchtower-compose/docker-compose.yaml up --detach"
+ExecStop=/bin/bash -c "docker compose -f $HOME/watchtower-compose/docker-compose.yaml stop"
+
+[Install]
+WantedBy=multi-user.target
